@@ -158,7 +158,9 @@ class Msk(Resource):
 class S3(Resource):
     def __init__(self, input_file: dict):
         super().__init__(input_file)
-        self.S3_Y_AXIS = 1600 # https://quip-amazon.com/OtgHAamF64Ab/Event-Monitoring-Generator-for-IEM#CcI9CABLhc5
+        # Vertical offset so the S3 section renders below every other service section
+        # on the 24-column dashboard grid (widgets are positioned absolutely by y).
+        self.S3_Y_AXIS = 1600
         self.is_s3 = True
 
     def _read_template(self):
